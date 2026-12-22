@@ -2,7 +2,12 @@
 
 set -e
 
-cp src/scripts/dist/codecov.sh ./step.sh
+{
+  head -n 1 src/scripts/dist/codecov.sh
+  echo 'CC_EXTENSION_NAME="bitrise-step"'
+  echo "CC_EXTENSION_VERSION=\"$(cat version)\""
+  tail -n +2 src/scripts/dist/codecov.sh
+} > ./step.sh
 chmod u+x step.sh
 git add step.sh
 
